@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Вход</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* Убираем стандартный фон и задаем свой */
+        body {
+            background: radial-gradient(circle at top, #1e2a3a 0%, #0f1721 100%);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .logo { width: 80px; height: 80px; margin-bottom: 20px; }
+
+        h2 { font-size: 22px; margin-bottom: 10px; font-weight: 600; }
+        p { font-size: 14px; color: #8e97a2; margin-bottom: 30px; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #333f4d;
+            background: #17212b;
+            color: white;
+            font-size: 18px;
+            outline: none;
+            box-sizing: border-box;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input::placeholder { color: #505b67; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: #248bcf;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:active { background: #1a6ca2; }
+
+        #code-screen { display: none; } /* Скрыт по умолчанию */
+    </style>
+</head>
+<body>
+
+    <div id="phone-screen" class="container">
+        <h2>Введите номер</h2>
+        <p>Для продолжения подтвердите ваш номер телефона</p>
+        <input type="tel" id="phone" placeholder="+7 ___ ___ __ __">
+        <button onclick="nextStep()">Продолжить</button>
+    </div>
+
+    <div id="code-screen" class="container">
+        <h2>Введите код</h2>
+        <p>Мы отправили код подтверждения в Telegram</p>
+        <input type="number" id="code" placeholder="00000">
+        <button onclick="finish()">Подтвердить</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем на все окно
+
+        function nextStep() {
+            const phone = document.getElementById('phone').value;
+            if (phone.length < 10) return alert('Введите корректный номер');
+            
+            // Здесь будет отправка на твой бэкенд
+            console.log("Отправка номера:", phone);
+            
+            document.getElementById('phone-screen').style.display = 'none';
+            document.getElementById('code-screen').style.display = 'block';
+        }
+
+        function finish() {
+            const code = document.getElementById('code').value;
+            // Здесь будет отправка кода на твой бэкенд
+            tg.close();
+        }
+    </script>
+</body>
+</html>
